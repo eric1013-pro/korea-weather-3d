@@ -52,7 +52,7 @@ const start = async () => {
   const line = () => busy ??= sync().catch(e => console.error('THRE3RIC ID', e)).finally(() => { busy = null; if (again && title()) { again = false; line(); } });
 
   /* 제목 화면이 열릴 때마다 오른쪽 위에 버튼을 놓는다 */
-  const place = () => { const tt = document.querySelector('.tt'); if (!tt || tt.querySelector('.kw-id')) return; const box = document.createElement('div'); box.className = 'kw-id'; tt.append(box); t3.button(box, { look: 'blue' }); };
+  const place = () => { const tt = document.querySelector('.tt'); if (!tt || tt.querySelector('.kw-id')) return; const box = document.createElement('div'); box.className = 'kw-id'; tt.append(box); t3.button(box, { look: 'blue', fixed: true }); };
   bus.on('state', ({ to }) => { if (to === 'title') setTimeout(() => { place(); line(); }, 60); });
   t3.onChange(() => { if (title()) line(); else again = true; });
 
