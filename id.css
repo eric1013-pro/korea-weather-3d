@@ -1,0 +1,3 @@
+/* 제목 화면의 THRE3RIC ID 버튼 자리 */
+.kw-id { position: absolute; z-index: 2; top: max(20px, env(safe-area-inset-top)); right: max(24px, env(safe-area-inset-right)); pointer-events: auto; }
+@media (max-height: 520px) { .kw-id { zoom: .8; top: max(12px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); } }
